@@ -1,20 +1,49 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import HomeScreen from './src/screens/HomeScreen';
+import AddEditScreen from './src/screens/AddEditScreen';
+import DetailScreen from './src/screens/DetailScreen';
+import { CoffeeShop } from './src/types';
+
+export type RootStackParamList = {
+  Home: undefined;
+  AddEdit: { shop?: CoffeeShop };
+  Detail: { shop: CoffeeShop };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <StatusBar style="light" />
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: { backgroundColor: '#4a3728' },
+          headerTintColor: '#f5f0eb',
+          headerTitleStyle: { fontWeight: '700' },
+        }}
+      >
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ title: "Sana's Fave Coffees" }}
+        />
+        <Stack.Screen
+          name="AddEdit"
+          component={AddEditScreen}
+          options={({ route }) => ({
+            title: route.params?.shop ? 'Edit Coffee Shop' : 'Add Coffee Shop',
+          })}
+        />
+        <Stack.Screen
+          name="Detail"
+          component={DetailScreen}
+          options={{ title: 'Details' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
